@@ -166,6 +166,11 @@ body {
 
 .brand-lockup {
   pointer-events: auto;
+  padding: 8px 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hairline);
 }
 
 .brand-eyebrow {
@@ -360,6 +365,15 @@ body {
   color: var(--accent-gold);
 }
 
+.card-subheading {
+  margin: 14px 0 5px;
+  color: var(--accent-gold);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
 .card-body {
   margin: 0;
   font-size: 0.78rem;
@@ -448,6 +462,19 @@ body {
   color: #f7e4aa;
 }
 
+.pill-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.quiet-btn:focus-visible,
+.pill-btn:focus-visible,
+.icon-btn:focus-visible,
+.ref-thumb-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 /* Reference Photo Modal */
 .ref-modal {
   position: fixed;
@@ -528,11 +555,29 @@ body {
   .info-cards {
     left: 16px;
     bottom: 76px;
-    width: 204px;
+    width: 224px;
+    gap: 8px;
+    max-height: calc(100dvh - 148px);
+    overflow-y: auto;
+    pointer-events: auto;
   }
 
+  .info-cards.is-collapsed {
+    pointer-events: none;
+  }
+
+  .info-card {
+    flex-shrink: 0;
+  }
+
+  .info-card--caption,
   .info-card--controls {
-    display: none;
+    padding: 9px 11px;
+  }
+
+  .card-body,
+  .hint-list {
+    font-size: 0.72rem;
   }
 
   .control-dock {
@@ -548,14 +593,11 @@ body {
 
 @media (max-width: 560px) {
   .info-cards {
-    width: 184px;
+    width: min(232px, calc(100vw - 32px));
+    max-height: calc(100dvh - 144px);
   }
 
   .ref-thumb-btn img {
-    height: 96px;
-  }
-
-  .info-card--caption {
-    display: none;
+    height: 92px;
   }
 }

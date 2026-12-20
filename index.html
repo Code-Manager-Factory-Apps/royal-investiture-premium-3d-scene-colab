@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Royal Investiture — Interactive 3D Diorama</title>
-  <meta name="description" content="Interactive 3D ceremonial diorama of a royal investiture in a gilded palace interior, with full 360-degree orbit, camera presets, shading modes, and GLB export." />
+  <meta name="description" content="Explore a detailed 3D study of a royal investiture, from the ceremonial insignia and formal dress to the gilded state room, chandeliers, and velvet furnishings." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23101824' stroke='%23d9b14a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d9b14a'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
   {
@@ -108,15 +109,26 @@
         <p class="card-body">
           In a gilded state room, a senior dignitary in naval ceremonial dress pins a royal insignia onto the lapel of a recipient in a three-piece blue suit.
         </p>
+        <p class="card-body">
+          The scene holds the instant of recognition: the recipient stands composed as the decoration is placed, while the dignitary leans in to fasten it. Their restrained gestures keep attention on the small exchange at the centre of the room.
+        </p>
+        <h3 class="card-subheading">The Setting</h3>
+        <p class="card-body">
+          Cream boiserie, gilded pilasters, parquet and a red carpet frame the ceremony. Warm chandeliers and wall lights pick out the gold trim, velvet seating and guests gathered in the background, giving the room the scale of a formal palace reception.
+        </p>
+        <h3 class="card-subheading">Explore the Study</h3>
+        <p class="card-body">
+          Orbit the diorama to inspect the figures and room from every side. Choose a camera preset for a composed view, switch between color, clay and wireframe shading to study materials or form, or download the complete scene as a GLB model.
+        </p>
       </div>
 
       <div class="info-card info-card--controls">
         <h2 class="card-heading">Controls</h2>
         <dl class="hint-list">
-          <div><dt>Orbit</dt><dd>Drag / 1-finger</dd></div>
-          <div><dt>Zoom</dt><dd>Scroll / Pinch</dd></div>
+          <div><dt>Orbit</dt><dd>Drag / Arrows</dd></div>
+          <div><dt>Zoom</dt><dd>Scroll / + &minus;</dd></div>
           <div><dt>Pan</dt><dd>Right-drag / 2-finger</dd></div>
-          <div><dt>Keys</dt><dd>1&ndash;6 Views &middot; C/M/W Shading &middot; R Spin</dd></div>
+          <div><dt>Keys</dt><dd>1&ndash;6 Views &middot; C/M/W &middot; R Spin &middot; 0 Reset</dd></div>
         </dl>
       </div>
     </aside>
@@ -144,7 +156,7 @@
     <!-- Reference Photo Lightbox Modal -->
     <div id="ref-modal" class="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-modal-title" hidden>
       <div class="ref-modal-backdrop" data-close-modal></div>
-      <div class="ref-modal-dialog">
+      <div class="ref-modal-dialog" tabindex="-1">
         <div class="ref-modal-header">
           <h2 id="ref-modal-title" class="ref-modal-title">Reference Photograph</h2>
           <button type="button" id="ref-modal-close" class="icon-btn" aria-label="Close reference modal">&times;</button>
