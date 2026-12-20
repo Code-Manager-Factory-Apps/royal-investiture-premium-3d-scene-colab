@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "theme": {
+    "primary": "#0b0c10",
+    "accent": "#d9b14a",
+    "surface": "#12141b",
+    "text": "#f3efe6"
+  },
+  "meta": {
+    "title": "Royal Investiture — Interactive 3D Diorama",
+    "description": "Personal 3D showcase of an investiture ceremony in a gilded palace state room, with 360-degree orbit, camera presets, shading modes, and downloadable .glb model."
+  },
+  "hero": {
+    "headline": "Royal Investiture",
+    "subheadline": "Ceremonial 3D Study — Full-length figures in a gilded palace interior",
+    "cta_label": "Download .GLB",
+    "cta_href": "#btn-download-glb",
+    "image": "./assets/reference_clean.jpg"
+  },
+  "sections": [
+    {
+      "id": "camera-presets",
+      "type": "controls",
+      "heading": "Camera Presets",
+      "items": [
+        {
+          "id": "photo",
+          "name": "Photo Angle",
+          "price": "",
+          "description": "Matches the framing and composition of the reference photograph.",
+          "image": "./assets/reference_clean.jpg"
+        },
+        {
+          "id": "threeQuarter",
+          "name": "3/4 View",
+          "price": "",
+          "description": "Elevated three-quarter perspective showing both figures and palace depth.",
+          "image": "./assets/reference_clean.jpg"
+        },
+        {
+          "id": "closeup",
+          "name": "Close-Up",
+          "price": "",
+          "description": "Frames the pinning hand, royal insignia, and both faces.",
+          "image": "./assets/reference_clean.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shading-modes",
+      "type": "modes",
+      "heading": "Shading Modes",
+      "items": [
+        {
+          "id": "color",
+          "name": "Color",
+          "price": "",
+          "description": "Full PBR materials and palace lighting.",
+          "image": "./assets/reference_clean.jpg"
+        },
+        {
+          "id": "clay",
+          "name": "Clay",
+          "price": "",
+          "description": "Matte studio clay finish highlighting form and silhouette.",
+          "image": "./assets/reference_clean.jpg"
+        },
+        {
+          "id": "wireframe",
+          "name": "Wireframe",
+          "price": "",
+          "description": "Mesh topology inspection across figures and architecture.",
+          "image": "./assets/reference_clean.jpg"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": "Personal 3D showcase for Ahmed — self-contained Three.js 0.170.0 scene."
+  }
+}
