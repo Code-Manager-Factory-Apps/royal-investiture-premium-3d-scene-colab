@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Royal Investiture — Interactive 3D Diorama</title>
+  <meta name="description" content="Interactive 3D ceremonial diorama of a royal investiture in a gilded palace interior, with full 360-degree orbit, camera presets, shading modes, and GLB export." />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app" class="gallery-shell">
+    <canvas id="scene-canvas" aria-label="Interactive 3D Royal Investiture scene"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-ring" aria-hidden="true"></div>
+        <p class="loading-title">Royal Investiture</p>
+        <p class="loading-sub">Preparing palace gallery&hellip;</p>
+      </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <span id="error-message">Unable to initialize 3D viewer.</span>
+      <button type="button" id="error-dismiss" class="icon-btn" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <!-- Top Gallery Header -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <span class="brand-eyebrow">Ceremonial 3D Study</span>
+        <h1 class="brand-title">Royal Investiture</h1>
+      </div>
+
+      <div class="top-actions">
+        <button
+          type="button"
+          id="btn-autorotate"
+          class="quiet-btn"
+          aria-pressed="false"
+          title="Toggle gentle auto-rotate (R)"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Auto-Rotate</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-download-glb"
+          class="quiet-btn quiet-btn--accent"
+          title="Download full 3D scene as .glb"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3v12" />
+            <polyline points="7 11 12 16 17 11" />
+            <path d="M4 19h16" />
+          </svg>
+          <span>Download .GLB</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-info-toggle"
+          class="quiet-btn quiet-btn--icon"
+          aria-expanded="true"
+          aria-controls="info-cards"
+          title="Toggle scene notes &amp; reference (I)"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="10" x2="12" y2="16" />
+            <circle cx="12" cy="7.2" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="sr-only">Toggle Info</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Info Cards -->
+    <aside id="info-cards" class="info-cards" aria-label="Scene information">
+      <div class="info-card info-card--ref">
+        <button type="button" id="ref-thumb-btn" class="ref-thumb-btn" aria-label="Enlarge reference photograph">
+          <img
+            id="ref-thumb"
+            src="./assets/reference_clean.jpg"
+            alt="Cleaned reference photograph of the royal investiture moment"
+            width="668"
+            height="724"
+          />
+          <span class="ref-badge">Reference</span>
+        </button>
+      </div>
+
+      <div class="info-card info-card--caption">
+        <h2 class="card-heading">The Moment</h2>
+        <p class="card-body">
+          In a gilded state room, a senior dignitary in naval ceremonial dress pins a royal insignia onto the lapel of a recipient in a three-piece blue suit.
+        </p>
+      </div>
+
+      <div class="info-card info-card--controls">
+        <h2 class="card-heading">Controls</h2>
+        <dl class="hint-list">
+          <div><dt>Orbit</dt><dd>Drag / 1-finger</dd></div>
+          <div><dt>Zoom</dt><dd>Scroll / Pinch</dd></div>
+          <div><dt>Pan</dt><dd>Right-drag / 2-finger</dd></div>
+          <div><dt>Keys</dt><dd>1&ndash;6 Views &middot; C/M/W Shading &middot; R Spin</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- Bottom Camera & Shading Dock -->
+    <nav class="control-dock" aria-label="Camera and shading controls">
+      <div class="dock-group dock-presets" role="group" aria-label="Camera presets">
+        <button type="button" class="pill-btn is-active" data-preset="photo" aria-pressed="true">Photo Angle</button>
+        <button type="button" class="pill-btn" data-preset="threeQuarter" aria-pressed="false">3/4 View</button>
+        <button type="button" class="pill-btn" data-preset="side" aria-pressed="false">Side View</button>
+        <button type="button" class="pill-btn" data-preset="rear" aria-pressed="false">Rear View</button>
+        <button type="button" class="pill-btn" data-preset="closeup" aria-pressed="false">Close-Up</button>
+        <button type="button" class="pill-btn" data-preset="topdown" aria-pressed="false">Top-Down</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group dock-shading" role="group" aria-label="Shading modes">
+        <button type="button" class="pill-btn is-active" data-shading="color" aria-pressed="true">Color</button>
+        <button type="button" class="pill-btn" data-shading="clay" aria-pressed="false">Clay</button>
+        <button type="button" class="pill-btn" data-shading="wireframe" aria-pressed="false">Wireframe</button>
+      </div>
+    </nav>
+
+    <!-- Reference Photo Lightbox Modal -->
+    <div id="ref-modal" class="ref-modal" role="dialog" aria-modal="true" aria-labelledby="ref-modal-title" hidden>
+      <div class="ref-modal-backdrop" data-close-modal></div>
+      <div class="ref-modal-dialog">
+        <div class="ref-modal-header">
+          <h2 id="ref-modal-title" class="ref-modal-title">Reference Photograph</h2>
+          <button type="button" id="ref-modal-close" class="icon-btn" aria-label="Close reference modal">&times;</button>
+        </div>
+        <div class="ref-modal-body">
+          <img
+            src="./assets/reference_clean.jpg"
+            alt="Full cleaned reference photograph of the royal investiture"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
